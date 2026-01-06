@@ -1,0 +1,287 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 18th Birthday Siddhi ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+        overflow: hidden;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+
+    /* HEART LAYER */
+    #hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: floatUp linear forwards;
+        opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-120vh) scale(1.8);
+            opacity: 0;
+        }
+    }
+
+    .page {
+        display: none;
+        min-height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 2;
+    }
+
+    .active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 25px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    /* ✨ GLOW PHOTO EFFECT */
+    .glow-photo {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #ff4d88;
+        margin-bottom: 15px;
+        animation: glow 2.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        from {
+            box-shadow: 0 0 15px #ff4d88;
+        }
+        to {
+            box-shadow: 0 0 40px #ff99cc;
+        }
+    }
+
+    h1 {
+        color: #cc0066;
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #4d0026;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(to right, #ff4d88, #ff0066);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    /* SECRET MESSAGE ANIMATION */
+    #secret {
+        display: none;
+        margin-top: 20px;
+        font-weight: bold;
+        animation: fadeIn 1.5s forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="card">
+        <img src="https://capable-lime-xzju25rfqm.edgeone.app/siddhi.jpg" alt="Siddhi" class="glow-photo">
+        <h1>🎉 Happy 18th Birthday Buddhi 🎉</h1>
+        <p>
+            Today the world celebrates the most beautiful soul 💖<br>
+            Welcome to adulthood, my princess ✨ Sahi mai buddhi ho gayi aap 😌
+        </p>
+        <button onclick="nextPage()">Next 💕</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="card">
+        <h1>💖 For The Love Of My Life 💖</h1>
+
+        <p>
+            Happy 18th Birthday meri lugaii ❤️<br><br>
+
+            Siddhi, you are the reason behind my smile.
+            Every moment with you feels special.
+            Aukat ke anusar english bolta hu 😅<br><br>
+
+            Toh 18 haa 🌝 just kidding… siddhuuuuuuuu.
+            I promise to support you, protect your dreams,
+            and love you more with every heartbeat 💫<br><br>
+
+            Forever yours,<br>
+            I love you siddhuu 😘❤️🫂<br>
+            <b>Aasif ❤️</b>
+        </p>
+
+        <!-- 🔐 SECRET MESSAGE BUTTON -->
+        <button onclick="revealLove()">Tap if you love me 💖</button>
+
+        <p id="secret">
+            Siddhi ❤️<br><br>
+            Ye message sirf tumhare liye hai.<br>
+            Chahe life mai jo bhi ho,
+            main hamesha tumhe hi choose karunga 💫<br><br>
+            Kabhi chhodna mat mujhe…<br>
+            tum ho toh main hoon 💖
+        </p>
+    </div>
+</div>
+
+<script>
+/* PAGE SWITCH */
+function nextPage() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+/* SECRET MESSAGE */
+function revealLove() {
+    document.getElementById("secret").style.display = "block";
+}
+
+/* HEART CREATOR */
+const heartContainer = document.getElementById("hearts");
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    heartContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 250);
+
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+class Firework {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.targetY = Math.random() * canvas.height / 2;
+        this.speed = 5;
+        this.exploded = false;
+        this.particles = [];
+    }
+
+    update() {
+        if (!this.exploded) {
+            this.y -= this.speed;
+            if (this.y <= this.targetY) {
+                this.exploded = true;
+                for (let i = 0; i < 50; i++) {
+                    this.particles.push({
+                        x: this.x,
+                        y: this.y,
+                        dx: Math.cos(i) * Math.random() * 4,
+                        dy: Math.sin(i) * Math.random() * 4,
+                        life: 60
+                    });
+                }
+            }
+        }
+    }
+
+    draw() {
+        if (!this.exploded) {
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(this.x, this.y, 2, 2);
+        } else {
+            this.particles.forEach(p => {
+                ctx.fillStyle = `hsl(${Math.random()*360},100%,70%)`;
+                ctx.fillRect(p.x, p.y, 3, 3);
+                p.x += p.dx;
+                p.y += p.dy;
+                p.life--;
+            });
+            this.particles = this.particles.filter(p => p.life > 0);
+        }
+    }
+}
+
+let fireworks = [];
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (Math.random() < 0.05) fireworks.push(new Firework());
+    fireworks.forEach(f => {
+        f.update();
+        f.draw();
+    });
+    fireworks = fireworks.filter(f => !f.exploded || f.particles.length);
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
